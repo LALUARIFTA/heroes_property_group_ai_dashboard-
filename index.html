@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heroes — AI Property Management Dashboard</title>
+  <meta name="description" content="A responsive property management dashboard demo with approvals, leasing, maintenance, and portfolio reporting." />
+  <meta name="theme-color" content="#06352e" />
+  <script type="module" src="/src/dashboard.js"></script>
+</head>
+<body class="bg-[#F4F7F6] text-slate-900 antialiased selection:bg-emerald-200 selection:text-emerald-950 overflow-hidden">
+
+  <noscript><p class="fixed inset-x-0 top-0 z-[70] bg-amber-100 p-4 text-center text-slate-900">Enable JavaScript to open the Heroes dashboard demo.</p></noscript>
+
+  <!-- APP SHELL: Independent scrolling sidebar + sticky topbar + scrollable workspace -->
+  <div class="h-dvh w-full flex overflow-hidden">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+
+    <!-- LEFT SIDEBAR (244px desktop, slide-over drawer on mobile) -->
+    <aside id="app-sidebar" class="sidebar-bg w-[244px] shrink-0 fixed lg:static inset-y-0 left-0 z-50 flex flex-col h-full text-emerald-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out shadow-2xl lg:shadow-none">
+
+      <!-- Top Brand Card -->
+      <div class="px-3 pt-3 pb-2 shrink-0">
+        <div onclick="navigateTo('today')" class="bg-white/10 hover:bg-white/15 border border-white/10 rounded-xl p-2.5 flex items-center justify-between cursor-pointer transition-all">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <!-- Custom Geometric Architectural "H" SVG Logo -->
+            <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center shadow-inner" style="background: linear-gradient(135deg, #10B981 0%, #059669 55%, #F59E0B 100%);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 4V20M19 4V20M5 12H19M9 4V9M15 15V20" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="19" cy="4" r="1.5" fill="#FEF3C7"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div id="sidebar-brand-name" class="text-[13.5px] font-semibold text-white leading-tight truncate">Heroes</div>
+              <div id="sidebar-brand-sub" class="text-[11px] text-emerald-200/65 leading-tight truncate">Heroes Property Group</div>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-emerald-200/60 shrink-0"></i>
+        </div>
+      </div>
+
+      <!-- Scrollable Navigation Area -->
+      <div class="flex-1 overflow-y-auto sidebar-scrollbar px-3 py-2 space-y-5">
+        <!-- WORKSPACE -->
+        <div>
+          <div class="px-2.5 mb-1.5 text-[10px] font-semibold uppercase tracking-[0.09em] text-emerald-200/45">Workspace</div>
+          <nav id="nav-workspace" class="space-y-0.5"></nav>
+        </div>
+
+        <!-- CONFIGURE -->
+        <div>
+          <div class="px-2.5 mb-1.5 text-[10px] font-semibold uppercase tracking-[0.09em] text-emerald-200/45">Configure</div>
+          <nav id="nav-configure" class="space-y-0.5"></nav>
+        </div>
+
+        <!-- PINNED -->
+        <div>
+          <div class="px-2.5 mb-1.5 text-[10px] font-semibold uppercase tracking-[0.09em] text-emerald-200/45">Pinned</div>
+          <nav id="nav-pinned" class="space-y-0.5"></nav>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom Sidebar Widgets -->
+      <div class="shrink-0 pt-2">
+        <!-- Agent Status Pill Card -->
+        <div onclick="navigateTo('agents')" class="mx-3 mb-2.5 bg-white/[0.07] hover:bg-white/[0.11] border border-white/10 rounded-xl p-3 cursor-pointer transition-all">
+          <div class="flex items-center gap-2">
+            <div class="flex -space-x-1.5 shrink-0">
+              <img data-avatar-src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt="Agent 1" data-initials="M" class="w-5 h-5 rounded-full object-cover ring-1 ring-[#042420]" />
+              <img data-avatar-src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="Agent 2" data-initials="L" class="w-5 h-5 rounded-full object-cover ring-1 ring-[#042420]" />
+              <img data-avatar-src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=80&q=80" alt="Agent 3" data-initials="O" class="w-5 h-5 rounded-full object-cover ring-1 ring-[#042420]" />
+              <img data-avatar-src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt="Agent 4" data-initials="C" class="w-5 h-5 rounded-full object-cover ring-1 ring-[#042420]" />
+            </div>
+            <span id="sidebar-agents-count" class="text-[12px] font-medium text-white truncate">4 agents running</span>
+          </div>
+          <div class="mt-2 flex items-center gap-1.5 text-[10.5px] text-emerald-200/70">
+            <span class="relative flex h-2 w-2 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span class="truncate">Demo workspace · browser only</span>
+          </div>
+        </div>
+
+        <!-- User Profile Footer -->
+        <div class="relative px-3 py-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img data-avatar-src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80" alt="Dana Whitaker" data-initials="DW" class="w-8 h-8 rounded-full object-cover ring-2 ring-emerald-400/30 shrink-0" />
+            <div class="min-w-0">
+              <div class="text-[12.5px] font-semibold text-white leading-tight truncate">Dana Whitaker</div>
+              <div class="text-[11px] text-emerald-200/60 leading-tight truncate">Portfolio manager</div>
+            </div>
+          </div>
+          <button onclick="toggleProfilePopover(event)" class="p-1.5 rounded-lg text-emerald-200/60 hover:text-white hover:bg-white/10 transition-colors" title="Account & Data Options">
+            <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Quick Profile Popover -->
+          <div id="profile-popover" class="hidden absolute bottom-14 left-3 right-3 bg-[#073B33] border border-white/15 rounded-xl shadow-xl p-1.5 z-50 text-xs">
+            <button onclick="navigateTo('settings'); toggleProfilePopover();" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-emerald-50 hover:bg-white/10 transition-colors">
+              <i data-lucide="settings" class="w-3.5 h-3.5 text-emerald-300"></i> Workspace Settings
+            </button>
+            <button onclick="exportDataBackup(); toggleProfilePopover();" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-emerald-50 hover:bg-white/10 transition-colors">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-300"></i> Export JSON Backup
+            </button>
+            <div class="my-1 border-t border-white/10"></div>
+            <button onclick="confirmResetDefault(); toggleProfilePopover();" class="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-amber-300 hover:bg-amber-500/15 transition-colors">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Default
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden bg-[#F4F7F6] min-w-0">
+
+      <!-- STICKY TOPBAR -->
+      <header class="sticky top-0 z-30 bg-[#F4F7F6]/90 backdrop-blur-md px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-button" type="button" aria-label="Open navigation" aria-controls="app-sidebar" aria-expanded="false" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 -ml-1 rounded-xl bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-50 shadow-xs">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <div id="topbar-eyebrow" class="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-400">WEDNESDAY · OCTOBER 14</div>
+            <h1 id="topbar-title" class="text-[20px] sm:text-[22px] font-semibold tracking-tight text-slate-900 leading-tight truncate">Good morning, Dana</h1>
+          </div>
+        </div>
+
+        <!-- Right Controls: Search + Notifications -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- Search Bar -->
+          <button type="button" aria-label="Search the workspace" onclick="openCommandPalette()" class="bg-white hover:border-emerald-300 border border-slate-200/90 shadow-xs rounded-full w-10 h-10 sm:h-auto sm:w-64 md:w-80 sm:px-3.5 sm:py-2 flex items-center justify-center sm:justify-between gap-2 transition-all group">
+            <div class="flex items-center gap-2 min-w-0">
+              <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600 shrink-0 group-hover:scale-110 transition-transform"></i>
+              <span class="hidden sm:block text-[13px] text-slate-500 truncate">Search the workspace</span>
+            </div>
+            <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 bg-slate-100 border border-slate-200 rounded-md">⌘K</kbd>
+          </button>
+
+          <!-- Notification Bell -->
+          <div class="relative">
+            <button type="button" aria-label="Notifications" onclick="toggleNotifications(event)" class="relative w-10 h-10 rounded-full bg-white border border-slate-200/90 shadow-xs flex items-center justify-center text-slate-600 hover:text-emerald-700 hover:border-emerald-200 transition-all">
+              <i data-lucide="bell" class="w-[18px] h-[18px]"></i>
+              <span id="notif-badge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#F4F7F6]">3</span>
+            </button>
+
+            <!-- Notification Dropdown -->
+            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-[min(20rem,calc(100vw-2rem))] sm:w-96 bg-white rounded-2xl border border-slate-200/90 shadow-xl z-50 overflow-hidden modal-enter">
+              <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-900">Notifications & Agent Alerts</span>
+                <button onclick="markAllNotificationsRead()" class="text-[11px] font-medium text-emerald-600 hover:text-emerald-700">Mark all read</button>
+              </div>
+              <div id="notif-list" class="divide-y divide-slate-100 max-h-80 overflow-y-auto custom-scrollbar"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- INDEPENDENT SCROLLABLE WORKSPACE -->
+      <main id="workspace-scroll" class="flex-1 overflow-y-auto custom-scrollbar px-4 sm:px-6 pb-12">
+        <div id="app-view" class="max-w-[1440px] mx-auto"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DETAIL DRAWER -->
+  <div id="detail-drawer-wrap" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeDetailDrawer()" class="absolute inset-0 bg-slate-950/35 backdrop-blur-[2px]"></div>
+    <div id="detail-drawer" class="absolute inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl border-l border-slate-200 flex flex-col drawer-enter">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- UNIVERSAL CRUD MODAL -->
+  <div id="crud-modal-wrap" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeCrudModal()" class="absolute inset-0 bg-slate-950/40 backdrop-blur-[2px]"></div>
+    <div id="crud-modal" class="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden modal-enter max-h-[90vh] flex flex-col">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL (No browser alert/confirm) -->
+  <div id="confirm-modal-wrap" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeConfirmModal()" class="absolute inset-0 bg-slate-950/40 backdrop-blur-[2px]"></div>
+    <div id="confirm-modal" class="relative w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 modal-enter">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE (⌘K) -->
+  <div id="cmd-modal-wrap" class="fixed inset-0 z-50 hidden flex items-start justify-center pt-16 sm:pt-24 p-4">
+    <div onclick="closeCommandPalette()" class="absolute inset-0 bg-slate-950/40 backdrop-blur-[2px]"></div>
+    <div class="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden modal-enter">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-100">
+        <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+        <input id="cmd-input" type="text" oninput="renderCommandResults(this.value)" aria-label="Search the workspace" placeholder="Search properties, approvals, or pages…" class="w-full text-sm text-slate-800 placeholder-slate-400 focus:outline-none" />
+        <button onclick="closeCommandPalette()" class="text-[11px] font-medium text-slate-400 hover:text-slate-600 px-1.5 py-0.5 rounded bg-slate-100">ESC</button>
+      </div>
+      <div id="cmd-results" class="max-h-96 overflow-y-auto custom-scrollbar p-2"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION STACK -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
+</body>
+</html>
