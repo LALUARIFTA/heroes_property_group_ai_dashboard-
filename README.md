@@ -1,6 +1,6 @@
 # Heroes Property Group — AI Dashboard
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 A responsive frontend template for property management teams. Explore the daily briefing, approval queue, leasing pipeline, maintenance work orders, portfolio, owners, and agent policies without signing in.
 
